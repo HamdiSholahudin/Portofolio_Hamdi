@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@headlessui/react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -24,7 +23,7 @@ export default function HeroSection() {
                     </p>
                     <hr className="my-4 border-t border-white" />
                     <h4 className="text-md sm:text-xl font-bold text-blue-400 mt-4 drop-shadow-[0_0_8px_rgba(96,165,250,0.8)]">
-                        "Turning Code into Motion"
+                        &quot;Turning Code into Motion&quot;
                     </h4>
                     <p className="text-gray-300 mt-2 leading-relaxed text-sm sm:text-base">
                         With more than 4 years of experience in ROS, I specialize in crafting intelligent software for advanced robotics. From precise control algorithms to immersive simulations, my focus is on creating innovative solutions that push the boundaries of what’s possible in robotics.
