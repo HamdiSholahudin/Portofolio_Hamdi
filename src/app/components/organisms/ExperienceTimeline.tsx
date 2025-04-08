@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 interface Experience {
     side: "left" | "right";
@@ -177,13 +180,21 @@ export default function ExperienceTimeline() {
                     {experiences.map((exp, index) => {
                         const isRight = exp.side === "right";
                         return (
-                            <div key={index} className={`flex justify-${isRight ? "start" : "end"} w-full relative`}>
+                            <motion.div
+                                key={index}
+                                className={`flex justify-${isRight ? "start" : "end"} w-full relative`}
+                                initial={{ opacity: 0, x: isRight ? 100 : -100 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.6, delay: index * 0.15 }}
+                                viewport={{ once: true }}
+                            >
+
                                 <div className={`w-full md:w-1/2 px-6 ${isRight ? "ml-auto" : "mr-auto"} relative`}>
                                     {/* Bubble Point */}
                                     <div className={`absolute ${isRight ? "-left-10" : "-right-10"} top-1/2 transform -translate-y-1/2 z-20`}>
-                                        <div className="w-20 h-20 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold">
-                                            {/* <span className="text-xs text-center">{exp.company}</span> */}
-                                            <img src={exp.logo} className="object-fit" alt="" />
+                                        <div className="w-20 h-20 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold animate-pulse">
+                                            <Image src={exp.logo} className="object-fit w-10" width={400}
+                                                height={400} alt="" />
                                         </div>
                                     </div>
 
@@ -214,10 +225,12 @@ export default function ExperienceTimeline() {
                                             {exp.stacks?.length !== 0 &&
                                                 exp.stacks?.map((stack, idx) =>
                                                     iconStacks.includes(stack.toLowerCase()) ? (
-                                                        <img
+                                                        <Image
                                                             key={idx}
                                                             src={`/techstack/${stack.toLowerCase()}.png`}
                                                             alt={stack}
+                                                            width={400}
+                                                            height={400}
                                                             className="w-8 h-8 object-contain"
                                                             title={stack.toUpperCase()}
                                                         />
@@ -234,7 +247,7 @@ export default function ExperienceTimeline() {
 
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
                         );
                     })}
                 </div>

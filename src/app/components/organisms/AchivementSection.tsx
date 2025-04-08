@@ -1,6 +1,7 @@
-// components/AchievementsSection.tsx
+"use client"
 import Image from "next/image";
 import AchievementCard from "../molecules/AchivementCard";
+import { motion } from "framer-motion";
 
 const achievements = [
     {
@@ -32,7 +33,7 @@ const achievements = [
     {
         title: "Robocup Asia Pacific",
         logo: "/achievements/rcap_logo.png",
-        years: ["2021", "2022", "2023"],
+        years: ["2021", "2022"],
         results: {
             "2021": ["2nd Place Video Challenge", "4th Place Scientific Challenge"],
             "2022": ["1st Place Open Challenge", "1st Place Cooperation Challenge"],
@@ -59,13 +60,20 @@ export default function AchievementsSection() {
                 <div className="w-full flex flex-col items-center gap-16 relative z-10">
                     {/* 1st Card + Achievements */}
                     {achievements.map((item, index) => (
-                        <AchievementCard
+                        <motion.div
                             key={index}
-                            title={item.title}
-                            imgSrc={item.logo}
-                            years={item.years}
-                            results={item.results}
-                        />
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.6, delay: index * 0.1 }}
+                        >
+                            <AchievementCard
+                                title={item.title}
+                                imgSrc={item.logo}
+                                years={item.years}
+                                results={item.results}
+                            />
+                        </motion.div>
                     ))}
 
                 </div>
