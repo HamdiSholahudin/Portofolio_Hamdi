@@ -80,7 +80,7 @@ export default function AchievementsSection() {
             </div>
 
             {/* Optional Cute Bot on bottom-left */}
-            <div className="absolute bottom-4 right-4 w-160 opacity-90">
+            <div className="absolute bottom-4 right-4 w-160 opacity-90 hidden md:block">
                 <Image src="/bot_angry.png" alt="Cute bot" width={520} height={520} />
             </div>
         </section>
