@@ -27,7 +27,7 @@ const achievements = [
         logo: "/achievements/fira_logo.png",
         years: ["2023"],
         results: {
-            "2023": ["1st Place Autonomous Car Simulation"],
+            "2023": ["1st Place Autonomous Car Sim"],
         },
     },
     {

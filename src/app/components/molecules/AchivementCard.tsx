@@ -70,7 +70,7 @@ export default function AchievementCard({
                                     <span className="bg-[#023774] px-4 py-1 rounded-l text-sm font-bold min-w-[100px] text-center">
                                         {text.split(" ")[0]}
                                     </span>
-                                    <span className="bg-gray-700 px-4 py-1 rounded-r text-sm w-3/6 md:w-full">
+                                    <span className="bg-gray-700 px-2 py-1 rounded-r text-sm w-7/12 md:w-full">
                                         {text.split(" ").slice(1).join(" ")}
                                     </span>
                                 </div>
