@@ -100,21 +100,7 @@ const experiences: Experience[] = [
     },
     {
         side: "right",
-        title: "Senior Robot Software Engineer (Fulltime)",
-        company: "Widya Robotics",
-        date: "Feb 2025 - Current",
-        logo: "/experiences/widya.png",
-        details: [
-            "Improved system safety protocols across multiple platforms.",
-            "Continued collaboration with cross-functional teams to optimize systems.",
-            "Initiated and standardized ROS engineering documentation processes.",
-            "Maintained and organized GitLab repositories.",
-        ],
-        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash", "PCL", "Management"],
-    },
-    {
-        side: "left",
-        title: "Owner",
+        title: "Self Employed (Freelance)",
         company: "Jivanusa Robotics",
         date: "Jan 2025 - Current",
         logo: "/experiences/jiva.png",
@@ -134,6 +120,20 @@ const experiences: Experience[] = [
             "react",
             "Management",
         ],
+    },
+    {
+        side: "left",
+        title: "Senior Robot Software Engineer (Fulltime)",
+        company: "Widya Robotics",
+        date: "Feb 2025 - Current",
+        logo: "/experiences/widya.png",
+        details: [
+            "Improved system safety protocols across multiple platforms.",
+            "Continued collaboration with cross-functional teams to optimize systems.",
+            "Initiated and standardized ROS engineering documentation processes.",
+            "Maintained and organized GitLab repositories.",
+        ],
+        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash", "PCL", "Management"],
     },
 ];
 
@@ -165,7 +165,7 @@ export default function ExperienceTimeline() {
     const months = totalExperienceMonths % 12;
 
     return (
-        <section className="relative bg-gradient-to-b from-black to-[#1f012f] py-24">
+        <section className="relative bg-gradient-to-b from-black to-[#1f012f] py-24 overflow-hidden">
             <h2 className="text-center text-blue-400 text-4xl font-bold mb-4">Experiences</h2>
             <h2 className="text-center text-blue-200 text-xl font-bold mb-16">
                 Total Experience: {years} year{years !== 1 ? "s" : ""} {months > 0 ? `${months} month${months !== 1 ? "s" : ""}` : ""}
