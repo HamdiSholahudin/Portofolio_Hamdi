@@ -58,8 +58,9 @@ export default function Timeline() {
     useEffect(() => {
         resetTimer();
         return () => {
-            intervalRef.current && clearInterval(intervalRef.current);
-            return;
+            if (intervalRef.current) {
+                clearInterval(intervalRef.current);
+            }
         };
     }, []);
 
