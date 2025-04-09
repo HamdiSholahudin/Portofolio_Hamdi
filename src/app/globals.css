@@ -43,3 +43,18 @@ body {
   from, to { border-color: transparent }
   50% { border-color: orange; }
 }
+
+html {
+  scroll-behavior: smooth; /* Smooth scroll */
+  overflow-y: scroll; /* Ensures scroll works properly */
+}
+
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE/Edge */
+}
+
+/* Chrome, Safari */
+body::-webkit-scrollbar {
+  display: none;
+}

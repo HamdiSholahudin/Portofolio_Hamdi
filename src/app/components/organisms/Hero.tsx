@@ -94,7 +94,7 @@ export default function HeroSection() {
                         alt="Blob Front"
                         width={400}
                         height={400}
-                        className="absolute -bottom-48 left-1/2 -translate-x-1/2 w-48 md:w-64 lg:w-[23rem] lg:h-[23rem] z-20"
+                        className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 md:w-64 lg:w-[23rem] lg:h-[23rem] z-20"
                     />
 
                     {/* Glow */}

@@ -172,46 +172,49 @@ export default function ExperienceTimeline() {
             </h2>
 
             <div className="relative max-w-5xl mx-auto px-4">
-                {/* Vertical Line */}
-                <div className="absolute top-0 bottom-0 left-1/2 transform -translate-x-1/2 w-1 bg-white/30 z-0" />
+                {/* Vertical Line (hidden on small screens) */}
+                <div className="hidden md:block absolute top-0 bottom-0 left-1/2 transform -translate-x-1/2 w-1 bg-white/30 z-0" />
 
                 {/* Timeline Items */}
                 <div className="flex flex-col gap-20 relative z-10">
                     {experiences.map((exp, index) => {
                         const isRight = exp.side === "right";
+
                         return (
                             <motion.div
                                 key={index}
-                                className={`flex justify-${isRight ? "start" : "end"} w-full relative`}
+                                className="flex flex-col md:flex-row items-center md:items-stretch"
                                 initial={{ opacity: 0, x: isRight ? 100 : -100 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.6, delay: index * 0.15 }}
                                 viewport={{ once: true }}
                             >
-
-                                <div className={`w-full md:w-1/2 px-6 ${isRight ? "ml-auto" : "mr-auto"} relative`}>
+                                {/* Handle mobile: always full width, no left/right logic */}
+                                <div className={`w-full md:w-1/2 px-6 ${isRight ? "md:ml-auto" : "md:mr-auto"} relative`}>
                                     {/* Bubble Point */}
-                                    <div className={`absolute ${isRight ? "-left-10" : "-right-10"} top-1/2 transform -translate-y-1/2 z-20`}>
+                                    <div className={`absolute hidden md:block ${isRight ? "-left-10" : "-right-10"} top-1/2 transform -translate-y-1/2 z-20`}>
                                         <div className="w-20 h-20 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold animate-pulse">
-                                            <Image src={exp.logo} className="object-fit w-10" width={400}
-                                                height={400} alt="" />
+                                            <Image src={exp.logo} className="object-fit w-10" width={400} height={400} alt="" />
+                                        </div>
+                                    </div>
+
+                                    {/* Mobile Bubble on top */}
+                                    <div className="block md:hidden mb-4 w-full flex justify-center">
+                                        <div className="w-16 h-16 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold animate-pulse">
+                                            <Image src={exp.logo} className="object-fit w-8" width={400} height={400} alt="" />
                                         </div>
                                     </div>
 
                                     {/* Card */}
                                     <div className={`
-                                            bg-purple-900 text-white rounded-md shadow-lg p-6 relative
-                                            ${isRight ? "ml-10" : "mr-10"}
-                                            hover:scale-[1.02] transition duration-300 ease-in-out
-
-                                            before:absolute before:w-1 before:h-1/2 before:bg-cyan-400
-                                            after:absolute after:w-1/2 after:h-1 after:bg-cyan-400
-                                            ${isRight
-                                            ? "before:right-0 before:top-1/2 after:right-0 after:bottom-0"
-                                            : "before:left-0 before:top-1/2 after:left-0 after:bottom-0"}
-                                    `}>
-
-
+                                bg-purple-900 text-white rounded-md shadow-lg p-6 relative
+                                hover:scale-[1.02] transition duration-300 ease-in-out
+                                before:absolute before:w-1 before:h-1/2 before:bg-cyan-400
+                                after:absolute after:w-1/2 after:h-1 after:bg-cyan-400
+                                ${isRight
+                                            ? "md:ml-10 before:right-0 before:top-1/2 after:right-0 after:bottom-0"
+                                            : "md:mr-10 before:left-0 before:top-1/2 after:left-0 after:bottom-0"}
+                            `}>
                                         <h3 className="font-bold text-lg mb-1">{exp.title}</h3>
                                         <p className="text-sm text-gray-300 mb-2">{exp.company}</p>
                                         <p className="text-xs text-gray-400 mb-4">{exp.date}</p>
@@ -220,7 +223,6 @@ export default function ExperienceTimeline() {
                                                 <li key={i}>{d}</li>
                                             ))}
                                         </ul>
-
                                         <div className="flex flex-wrap gap-2 mt-4">
                                             {exp.stacks?.length !== 0 &&
                                                 exp.stacks?.map((stack, idx) =>
@@ -244,7 +246,6 @@ export default function ExperienceTimeline() {
                                                     )
                                                 )}
                                         </div>
-
                                     </div>
                                 </div>
                             </motion.div>
@@ -253,5 +254,6 @@ export default function ExperienceTimeline() {
                 </div>
             </div>
         </section>
+
     );
 }
