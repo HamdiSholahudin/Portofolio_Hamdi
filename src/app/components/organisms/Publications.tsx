@@ -28,7 +28,7 @@ const publications = [
 
 export default function Publications() {
     return (
-        <section className="relative bg-gradient-to-b to-black from-[#1f012f] min-h-screen flex flex-col items-center py-12">
+        <section className="relative bg-gradient-to-b to-black from-[#1f012f] min-h-screen flex flex-col items-center py-12" id="publications">
             <h2 className="text-center text-blue-400 text-4xl font-bold mb-4">
                 Publications
             </h2>

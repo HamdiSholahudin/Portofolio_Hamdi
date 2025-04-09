@@ -8,41 +8,66 @@ import { motion, AnimatePresence } from "framer-motion";
 const timelineEvents = [
     {
         date: "Aug 2020",
-        imgSrc: "/timelines/aug2020.png",
+        imgSrc: "/timelines/aug2020.webp",
         description:
-            "The moment it all began—accepted into the Bachelor of Electrical Engineering program at Institut Teknologi Sepuluh Nopember.",
+            "The inception of my academic journey—accepted into the prestigious Bachelor of Electrical Engineering program at Institut Teknologi Sepuluh Nopember (ITS). A new chapter of discovery and innovation had begun.",
     },
     {
         date: "Apr 2021",
-        imgSrc: "/timelines/apr2021.png",
+        imgSrc: "/timelines/apr2021.webp",
         description:
-            "Armed with the basics of C++, I dove into my first apprenticeship with a robotics team.",
+            "Armed with foundational knowledge of C++, I embarked on my first robotics apprenticeship. It was here that raw logic transformed into functioning machines, and where I discovered the power of applied code.",
     },
     {
         date: "May 2021",
-        imgSrc: "/timelines/may2021.png",
+        imgSrc: "/timelines/may2021.webp",
         description:
-            "The journey took a leap—earned a spot on IRIS, one of the most renowned teams at ITS.",
+            "I earned a coveted position as a core programmer in IRIS, one of ITS’s most acclaimed robotics teams. It was a significant leap that marked the beginning of a rigorous, exhilarating, and fulfilling journey. Explore their work at iris.its.ac.id.",
     },
     {
         date: "Sept 2021",
-        imgSrc: "/timelines/sept2021.png",
+        imgSrc: "/timelines/sept2021.webp",
         description:
-            "My first achievement! We secured the Grand Champion title at Kontes Robot Indonesia.",
+            "A moment of triumph—our team emerged as the Grand Champion of the 2021 Kontes Robot Indonesia. At just 18, I had achieved a milestone I once thought unreachable, contributing to a legacy that would stretch over four consecutive years.",
     },
     {
         date: "July 2022",
-        imgSrc: "/timelines/july2022.png",
+        imgSrc: "/timelines/july2022.webp",
         description:
-            "We clinched the Grand Champion title again, marking a 5-year winning streak.",
+            "Victory, once again. We secured our place as Grand Champion in 2022, continuing an unparalleled 5-year winning streak. Our team also clinched first place in both regional and national competitions, reinforcing our dominance.",
     },
     {
         date: "Aug 2022",
-        imgSrc: "/timelines/aug2022.png",
+        imgSrc: "/timelines/aug2022.webp",
         description:
-            "We secured 3rd place at the MSL RoboCup 2022 with just two weeks of preparation.",
+            "Fuelled by ambition, we reached beyond national borders and secured third place at the MSL RoboCup 2022—with only two weeks of preparation. Though I supported from the sidelines, the pride I felt in our international recognition was immeasurable.",
+    },
+    {
+        date: "Nov 2022",
+        imgSrc: "/timelines/nov2022.webp",
+        description:
+            "My first personal international triumph—our team was crowned Grand Champion at the RoboCup Asia-Pacific 2022. A moment that validated every late night, every line of code, every ounce of effort.",
+    },
+    {
+        date: "April 2023",
+        imgSrc: "/timelines/apr2023.webp",
+        description:
+            "From team member to team leader—I assumed the role of Lead Programmer, guiding our team through a year packed with research milestones and technical breakthroughs. Leadership wasn't just a title; it was responsibility, strategy, and growth.",
+    },
+    {
+        date: "July 2023",
+        imgSrc: "/timelines/july2023.webp",
+        description:
+            "Taking on autonomy—our team triumphed at the FIRA RoboWorldCup 2023, once again proving that with vision and precision, no frontier is too far.",
+    },
+    {
+        date: "April 2024",
+        imgSrc: "/timelines/apr2024.webp",
+        description:
+            "Culmination of years of dedication—I officially graduated with a Bachelor of Electrical Engineering degree from ITS. With a GPA of 3.56/4.00 and completed in just 3.5 years, the journey concluded with both pride and gratitude.",
     },
 ];
+
 
 export default function Timeline() {
     const [index, setIndex] = useState(0);

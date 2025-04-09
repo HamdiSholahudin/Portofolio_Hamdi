@@ -19,7 +19,7 @@ const experiences: Experience[] = [
         title: "Junior Robot Software Engineer (Research Team)",
         company: "IRIS",
         date: "May 2021 - Jul 2022",
-        logo: "/experiences/iris.png",
+        logo: "/experiences/iris.webp",
         details: [
             "Learned ROS and C++ programming fundamentals.",
             "Developed and maintained robot control software using C++ and ROS.",
@@ -33,7 +33,7 @@ const experiences: Experience[] = [
         title: "Lead Robot Software Engineer (Research Team)",
         company: "IRIS",
         date: "Jul 2022 - Aug 2023",
-        logo: "/experiences/iris.png",
+        logo: "/experiences/iris.webp",
         details: [
             "Refactored a legacy codebase in just 1 month with a team of 2.",
             "Reorganized the team's GitHub repositories and workflows.",
@@ -50,7 +50,7 @@ const experiences: Experience[] = [
         title: "Robot Interface Engineer (Contract)",
         company: "PUI-AIHeS",
         date: "Mar 2023 - Jan 2024",
-        logo: "/experiences/aihes.png",
+        logo: "/experiences/aihes.webp",
         details: [
             "Developed a user interface for the RYAN robot using Node.js and React.",
             "Integrated robot communication protocols to control UI displays dynamically.",
@@ -62,7 +62,7 @@ const experiences: Experience[] = [
         title: "Research and Development Engineer (Internship)",
         company: "PUI-AIHeS",
         date: "Aug 2023 - Dec 2023",
-        logo: "/experiences/aihes.png",
+        logo: "/experiences/aihes.webp",
         details: [
             "Invented a new obstacle avoidance method using a custom-designed mathematical equation—entirely conditional-free.",
             "Built and configured advanced simulation environments using Gazebo for robot testing and development.",
@@ -74,7 +74,7 @@ const experiences: Experience[] = [
         title: "Robot Software Engineer (Fulltime)",
         company: "Widya Robotics",
         date: "Feb 2024 - Feb 2025",
-        logo: "/experiences/widya.png",
+        logo: "/experiences/widya.webp",
         details: [
             "Engineered the Automatic Load Scanner Robot with ROS Noetic.",
             "Developed communication bridges between ROS systems and a desktop application.",
@@ -91,7 +91,7 @@ const experiences: Experience[] = [
         title: "Robot Software Engineer (Freelance Project Based)",
         company: "Kakarobot",
         date: "Mar 2025 - Now",
-        logo: "/experiences/kakarobot.png",
+        logo: "/experiences/kakarobot.webp",
         details: [
             "Built an autonomous service robot with full path planning and obstacle avoidance.",
             "Developed a centralized communication system for multi-agent coordination in robotic soccer systems.",
@@ -103,7 +103,7 @@ const experiences: Experience[] = [
         title: "Self Employed (Freelance)",
         company: "Jivanusa Robotics",
         date: "Jan 2025 - Current",
-        logo: "/experiences/jiva.png",
+        logo: "/experiences/jiva.webp",
         details: [
             "Established core project documentation templates and processes.",
             "Developed a photobooth application using React and Go.",
@@ -126,7 +126,7 @@ const experiences: Experience[] = [
         title: "Senior Robot Software Engineer (Fulltime)",
         company: "Widya Robotics",
         date: "Feb 2025 - Current",
-        logo: "/experiences/widya.png",
+        logo: "/experiences/widya.webp",
         details: [
             "Improved system safety protocols across multiple platforms.",
             "Continued collaboration with cross-functional teams to optimize systems.",
@@ -165,7 +165,7 @@ export default function ExperienceTimeline() {
     const months = totalExperienceMonths % 12;
 
     return (
-        <section className="relative bg-gradient-to-b from-black to-[#1f012f] py-24 overflow-hidden">
+        <section className="relative bg-gradient-to-b from-black to-[#1f012f] py-24 overflow-hidden" id="experiences">
             <h2 className="text-center text-blue-400 text-4xl font-bold mb-4">Experiences</h2>
             <h2 className="text-center text-blue-200 text-xl font-bold mb-16">
                 Total Experience: {years} year{years !== 1 ? "s" : ""} {months > 0 ? `${months} month${months !== 1 ? "s" : ""}` : ""}
@@ -229,7 +229,7 @@ export default function ExperienceTimeline() {
                                                     iconStacks.includes(stack.toLowerCase()) ? (
                                                         <Image
                                                             key={idx}
-                                                            src={`/techstack/${stack.toLowerCase()}.png`}
+                                                            src={`/techstack/${stack.toLowerCase()}.webp`}
                                                             alt={stack}
                                                             width={400}
                                                             height={400}

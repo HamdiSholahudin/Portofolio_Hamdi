@@ -40,13 +40,23 @@ export default function HeroSection() {
                             Download CV
                         </motion.a>
 
-                        <motion.button
+                        <motion.a
                             whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(255,255,255,0.4)" }}
                             whileTap={{ scale: 0.98 }}
                             className="border border-gray-500 text-white px-6 py-2 rounded-lg"
+                            href="#experiences"
                         >
-                            My Education
-                        </motion.button>
+                            My Experiences
+                        </motion.a>
+
+                        <motion.a
+                            whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(255,255,255,0.4)" }}
+                            whileTap={{ scale: 0.98 }}
+                            className="border border-gray-500 text-white px-6 py-2 rounded-lg"
+                            href="#publications"
+                        >
+                            My Publications
+                        </motion.a>
                     </div>
                 </motion.div>
 
@@ -80,7 +90,7 @@ export default function HeroSection() {
                         className="relative z-10"
                     >
                         <Image
-                            src="/my_picture.png"
+                            src="/my_picture.webp"
                             alt="Danendra Clevero Ananada"
                             width={500}
                             height={500}

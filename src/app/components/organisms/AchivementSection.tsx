@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const achievements = [
     {
         title: "Kontes Robot Indonesia",
-        logo: "/achievements/kri_logo.png",
+        logo: "/achievements/kri_logo.webp",
         years: ["2021", "2022", "2023"],
         results: {
             "2021": ["2nd Place KRSBI-B Regional II", "2nd Place KRSBI-B National", "Grand Champion"],
@@ -16,7 +16,7 @@ const achievements = [
     },
     {
         title: "Robocup",
-        logo: "/achievements/robocup_logo.png",
+        logo: "/achievements/robocup_logo.webp",
         years: ["2022"],
         results: {
             "2022": ["3rd Place"],
@@ -24,7 +24,7 @@ const achievements = [
     },
     {
         title: "FIRA RoboWorldCup",
-        logo: "/achievements/fira_logo.png",
+        logo: "/achievements/fira_logo.webp",
         years: ["2023"],
         results: {
             "2023": ["1st Place Autonomous Car Sim"],
@@ -32,7 +32,7 @@ const achievements = [
     },
     {
         title: "Robocup Asia Pacific",
-        logo: "/achievements/rcap_logo.png",
+        logo: "/achievements/rcap_logo.webp",
         years: ["2021", "2022"],
         results: {
             "2021": ["2nd Place Video Challenge", "4th Place Scientific Challenge"],
@@ -81,7 +81,7 @@ export default function AchievementsSection() {
 
             {/* Optional Cute Bot on bottom-left */}
             <div className="absolute bottom-4 right-4 w-160 opacity-90 hidden md:block">
-                <Image src="/bot_angry.png" alt="Cute bot" width={520} height={520} />
+                <Image src="/bot_angry.webp" alt="Cute bot" width={520} height={520} />
             </div>
         </section>
     );
