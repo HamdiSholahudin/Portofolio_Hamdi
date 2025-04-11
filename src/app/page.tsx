@@ -3,6 +3,7 @@ import AchievementsSection from "./components/organisms/AchivementSection";
 import HeroSection from "./components/organisms/Hero";
 import ExperienceTimeline from "./components/organisms/ExperienceTimeline";
 import Publications from "./components/organisms/Publications";
+import FloatingSocials from "./components/organisms/FloatingSocials";
 
 const Index = () => {
   return (
@@ -12,6 +13,7 @@ const Index = () => {
       <AchievementsSection />
       <ExperienceTimeline />
       <Publications />
+      <FloatingSocials />
     </>
   );
 };

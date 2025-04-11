@@ -31,7 +31,7 @@ export default function HeroSection() {
 
                     <div className="mt-6 flex flex-col sm:flex-row gap-4">
                         <motion.a
-                            href="/docs/CV_Danendra.pdf"
+                            href="/docs/Resume ATS Robotic Danendra.pdf"
                             download
                             whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(59,130,246,0.7)" }}
                             whileTap={{ scale: 0.98 }}
@@ -43,7 +43,7 @@ export default function HeroSection() {
                         <motion.a
                             whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(255,255,255,0.4)" }}
                             whileTap={{ scale: 0.98 }}
-                            className="border border-gray-500 text-white px-6 py-2 rounded-lg"
+                            className="border border-gray-500 text-white px-6 py-2 rounded-lg text-center"
                             href="#experiences"
                         >
                             My Experiences
@@ -52,7 +52,7 @@ export default function HeroSection() {
                         <motion.a
                             whileHover={{ scale: 1.05, boxShadow: "0 0 12px rgba(255,255,255,0.4)" }}
                             whileTap={{ scale: 0.98 }}
-                            className="border border-gray-500 text-white px-6 py-2 rounded-lg"
+                            className="border border-gray-500 text-white px-6 py-2 rounded-lg text-center"
                             href="#publications"
                         >
                             My Publications
