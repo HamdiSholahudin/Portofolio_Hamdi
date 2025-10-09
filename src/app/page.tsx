@@ -1,18 +1,24 @@
-import Timeline from "./components/organisms/Timeline";
+/** @format */
+
 import AchievementsSection from "./components/organisms/AchivementSection";
 import HeroSection from "./components/organisms/Hero";
 import ExperienceTimeline from "./components/organisms/ExperienceTimeline";
-import Publications from "./components/organisms/Publications";
 import FloatingSocials from "./components/organisms/FloatingSocials";
+import Technical from "./components/organisms/Technical";
+import MyProjects from "./components/organisms/MyProjects";
+import Education from "./components/organisms/Education";
+import Footer from "./components/organisms/Footer";
 
 const Index = () => {
   return (
     <>
       <HeroSection />
-      <Timeline />
-      <AchievementsSection />
+      <Technical />
+      <MyProjects />
       <ExperienceTimeline />
-      <Publications />
+      <Education />
+      <AchievementsSection />
+      <Footer />
       <FloatingSocials />
     </>
   );

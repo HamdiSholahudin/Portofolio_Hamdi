@@ -1,5 +1,7 @@
+/** @format */
+
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,39 +16,43 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: {
-    default: "Danendra Clevero Ananda",
-    template: "%s | Danendra Clevero Ananda - Robotics Software Engineer",
+    default: "Hamdi Sholahudin | Hardware Engineer Portfolio",
+    template: "%s | Hamdi Sholahudin - Hardware Engineer",
+    template_reference:
+      "%s | Danendra Clevero Ananda - Robotics Software Engineer",
   },
   description:
-    "Portfolio of Danendra Clevero Ananda, a robotics software engineer specializing in ROS, autonomous systems, and real-time simulation using C++ and Gazebo.",
+    "Portfolio of Hamdi Sholahudin, a hardware engineer specializing in embedded systems, PCB design, and IoT solutions.",
   keywords: [
-    "robotics engineer",
-    "ROS developer",
-    "autonomous systems",
-    "robotics portfolio",
-    "real-time robotics",
-    "C++ robotics",
-    "gazebo simulation",
+    "hardware engineer",
+    "embedded systems",
+    "PCB design",
+    "IoT solutions",
+    "hardware portfolio",
+    "IoT Enthusiast",
+    "C++ hardware",
+    "Python hardware",
+    "IoT developer",
+    "embedded hardware",
+    "Microcontroller programming",
     "robotics software",
-    "Danendra Clevero Ananda",
+    "Hamdi Sholahudin",
     "cleverrobotics.dev",
-    "robotics projects",
-    "localization-free autonomy",
-    "computer vision robotics",
-    "robotics engineer portfolio",
+    "hardware projects",
+    "hardware engineer portfolio",
   ],
   openGraph: {
-    title: "Danendra Clevero Ananda | Robotics Software Engineer Portfolio",
+    title: "Hamdi Sholahudin | Hardware Engineer Portfolio",
     description:
-      "Explore the portfolio of Danendra Clevero Ananda — building cutting-edge robotics software, localization-free autonomous systems, and ROS-powered simulation environments.",
-    url: "https://cleverrobotics.dev",
-    siteName: "Danendra Clevero Ananda | Robotics Portfolio",
+      "Explore the portfolio of Hamdi Sholahudin — building cutting-edge hardware solutions, embedded systems, and IoT devices.",
+    url: "https://hamdisholahudin.my.id",
+    siteName: "Hamdi Sholahudin | Hardware Portfolio",
     images: [
       {
         url: "/graphic.png",
         width: 1200,
         height: 630,
-        alt: "Danendra Clevero Ananda Robotics Portfolio Preview",
+        alt: "Hamdi Sholahudin Portfolio Preview",
       },
     ],
     locale: "en_US",
@@ -54,9 +60,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Danendra Clevero Ananda | Robotics Engineer Portfolio",
+    title: "Hamdi Sholahudin | Hardware Engineer Portfolio",
     description:
-      "ROS developer building autonomous robots, real-time simulations, and computer vision systems. Dive into the projects now.",
+      "Hardware engineer specializing in embedded systems, PCB design, and IoT solutions. Explore the projects now.",
     images: ["/graphic.png"],
     creator: "@progjoki",
   },
@@ -65,9 +71,9 @@ export const metadata = {
     shortcut: "/favicon.ico",
     apple: "/icon.png",
   },
-  authors: [{ name: "Danendra Clevero Ananda", url: "https://cleverrobotics.dev" }],
+  authors: [{ name: "Hamdi Sholahudin", url: "https://hamdisholahudin.my.id" }],
   generator: "Next.js",
-  metadataBase: new URL("https://cleverrobotics.dev"),
+  metadataBase: new URL("https://hamdisholahudin.my.id"),
   robots: {
     index: true,
     follow: true,
@@ -79,7 +85,7 @@ export const metadata = {
     },
   },
   alternates: {
-    canonical: "https://cleverrobotics.dev",
+    canonical: "https://hamdisholahudin.my.id",
   },
 };
 
@@ -89,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang='en'>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

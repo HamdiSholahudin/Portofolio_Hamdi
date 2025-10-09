@@ -1,259 +1,461 @@
+/** @format */
+
 "use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+type EmploymentType =
+  | "Full-time"
+  | "Internship"
+  | "Project"
+  | "Contract"
+  | "Part-time"
+  | "Freelance"
+  | "Organization"
+  | "Other";
+
 interface Experience {
-    side: "left" | "right";
-    logo: string;
-    title: string;
-    company: string;
-    date: string;
-    details: string[];
-    stacks?: string[]; // Add this line
+  side?: "left" | "right";
+  logo: string;
+  title: string;
+  company: string;
+  date: string;
+  type: EmploymentType;
+  details: string[];
+  stacks?: string[];
 }
 
+/* ====== DATA (punyamu) ====== */
 const experiences: Experience[] = [
-    {
-        side: "right",
-        title: "Junior Robot Software Engineer (Research Team)",
-        company: "IRIS",
-        date: "May 2021 - Jul 2022",
-        logo: "/experiences/iris.webp",
-        details: [
-            "Learned ROS and C++ programming fundamentals.",
-            "Developed and maintained robot control software using C++ and ROS.",
-            "Studied kinematics and control systems for wheeled robots.",
-            "Assisted in data collection and parameter tuning for autonomous systems.",
-        ],
-        stacks: ["cpp", "ros", "python", "git", "ubuntu"],
-    },
-    {
-        side: "left",
-        title: "Lead Robot Software Engineer (Research Team)",
-        company: "IRIS",
-        date: "Jul 2022 - Aug 2023",
-        logo: "/experiences/iris.webp",
-        details: [
-            "Refactored a legacy codebase in just 1 month with a team of 2.",
-            "Reorganized the team's GitHub repositories and workflows.",
-            "Developed potential field algorithms for obstacle avoidance and path planning.",
-            "Built the core software for an autonomous vehicle simulation.",
-            "Designed and implemented a goalkeeper algorithm for a robotic soccer system.",
-            "Contributed to localization algorithm research.",
-            "Managed a 7-member programming team and led 4 major research initiatives in one year.",
-        ],
-        stacks: ["cpp", "ros", "python", "git", "ubuntu", "bash", "Management"],
-    },
-    {
-        side: "right",
-        title: "Robot Interface Engineer (Contract)",
-        company: "PUI-AIHeS",
-        date: "Mar 2023 - Jan 2024",
-        logo: "/experiences/aihes.webp",
-        details: [
-            "Developed a user interface for the RYAN robot using Node.js and React.",
-            "Integrated robot communication protocols to control UI displays dynamically.",
-        ],
-        stacks: ["react", "nodejs"],
-    },
-    {
-        side: "left",
-        title: "Research and Development Engineer (Internship)",
-        company: "PUI-AIHeS",
-        date: "Aug 2023 - Dec 2023",
-        logo: "/experiences/aihes.webp",
-        details: [
-            "Invented a new obstacle avoidance method using a custom-designed mathematical equation—entirely conditional-free.",
-            "Built and configured advanced simulation environments using Gazebo for robot testing and development.",
-        ],
-        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash"],
-    },
-    {
-        side: "right",
-        title: "Robot Software Engineer (Fulltime)",
-        company: "Widya Robotics",
-        date: "Feb 2024 - Feb 2025",
-        logo: "/experiences/widya.webp",
-        details: [
-            "Engineered the Automatic Load Scanner Robot with ROS Noetic.",
-            "Developed communication bridges between ROS systems and a desktop application.",
-            "Processed LIDAR and Point Cloud data for environment perception.",
-            "Enhanced system accuracy and reliability across deployments.",
-            "Maintained over 20 robots deployed on-site.",
-            "Delivered 5 major feature rollouts within one year.",
-            "Collaborated closely with hardware, mechanical, and software teams to ensure smooth product development.",
-        ],
-        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash", "PCL"],
-    },
-    {
-        side: "left",
-        title: "Robot Software Engineer (Freelance Project Based)",
-        company: "Kakarobot",
-        date: "Mar 2025 - Now",
-        logo: "/experiences/kakarobot.webp",
-        details: [
-            "Built an autonomous service robot with full path planning and obstacle avoidance.",
-            "Developed a centralized communication system for multi-agent coordination in robotic soccer systems.",
-        ],
-        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash", "PCL", "matlab"],
-    },
-    {
-        side: "right",
-        title: "Self Employed (Freelance)",
-        company: "Jivanusa Robotics",
-        date: "Jan 2025 - Current",
-        logo: "/experiences/jiva.webp",
-        details: [
-            "Established core project documentation templates and processes.",
-            "Developed a photobooth application using React and Go.",
-            "Led the design of an autonomous car platform using ROS.",
-        ],
-        stacks: [
-            "cpp",
-            "ros",
-            "gazebo",
-            "bash",
-            "matlab",
-            "golang",
-            "nodejs",
-            "react",
-            "Management",
-        ],
-    },
-    {
-        side: "left",
-        title: "Senior Robot Software Engineer (Fulltime)",
-        company: "Widya Robotics",
-        date: "Feb 2025 - Current",
-        logo: "/experiences/widya.webp",
-        details: [
-            "Improved system safety protocols across multiple platforms.",
-            "Continued collaboration with cross-functional teams to optimize systems.",
-            "Initiated and standardized ROS engineering documentation processes.",
-            "Maintained and organized GitLab repositories.",
-        ],
-        stacks: ["cpp", "ros", "gazebo", "git", "ubuntu", "bash", "PCL", "Management"],
-    },
+  /* --- Work / Project --- */
+  {
+    side: "right",
+    title: "Hardware Engineer",
+    company: "PT Widya Inovasi Indonesia",
+    date: "April 2025 - November 2025",
+    type: "Contract",
+    logo: "/experiences/widya.webp",
+    details: [
+      "Programmed a GUI application to automate Quality Control (QC), enhancing board testing efficiency and reliability.",
+      "Designed 2 custom PCB layouts using KiCad, including an asset tracking system and an optimized microcontroller board for improved system connectivity.",
+      "Executed QC for 5+ production-level boards, ensuring technical quality standards.",
+      "Validated Battery Management System (BMS) reliability, identifying and resolving 4 critical vulnerabilities.",
+      "Authored 5+ key technical documents, including troubleshooting guides and hardware analysis reports.",
+    ],
+    stacks: ["KiCad", "Embedded Systems", "GUI", "QC", "BMS", "Hardware"],
+  },
+  {
+    side: "left",
+    title: "Technical Lead",
+    company: "UNINUS Smart Greenhouse Project",
+    date: "September 2024 - January 2025",
+    type: "Project",
+    logo: "/experiences/uninus.webp",
+    details: [
+      "Led the development of 3 IoT-based Smart Greenhouse systems for climate control and hydro/aeroponic management.",
+      "Managed a team of 8+ engineering students in integrating technological solutions to enhance crop yields and energy efficiency.",
+      "Optimized sensor data processing, reducing system errors by 20%.",
+      "Developed operational training programs for system maintenance and troubleshooting.",
+    ],
+    stacks: [
+      "IoT",
+      "Embedded Systems",
+      "Sensors",
+      "Management",
+      "Team Leadership",
+    ],
+  },
+  {
+    side: "right",
+    title: "Associate Hardware Engineer",
+    company: "PT. Datacakra Solusi Jaganata",
+    date: "October 2023 - April 2024",
+    type: "Internship",
+    logo: "/experiences/datacakra.webp",
+    details: [
+      "Assembled 6 paper moisture detectors with Bluetooth connectivity.",
+      "Prototyped a LoRaWAN-based fire detection device, validating data transmission up to 2km to the Antares IoT platform.",
+      "Engineered an IoT system for 17 flood detection sensors in the BSD area.",
+      "Installed 12 new IoT GPS devices and maintained 15 units for logistics car fleets.",
+      "Contributed to the installation and wiring of 2 car fast charging panels and 1 motorbike fast charging panel prototype.",
+    ],
+    stacks: ["LoRaWAN", "Bluetooth", "IoT", "Hardware Assembly", "Wiring"],
+  },
+  {
+    side: "left",
+    title: "Embedded System Engineer",
+    company: "PT. Havo Smart Industry",
+    date: "April 2022 - June 2022",
+    type: "Internship",
+    logo: "/experiences/havo.webp",
+    details: [
+      "Analyzed IoT device needs in Industry 4.0.",
+      "Engineered Smart Water Reservoirs, reducing water wastage by 40% and generating significant client cost savings.",
+      "Designed and created 2 single-layer PCB layouts.",
+    ],
+    stacks: ["IoT", "Embedded Systems", "PCB Design", "Hardware Prototyping"],
+  },
+
+  /* --- Organization / Leadership --- */
+  {
+    side: "right",
+    title: "Directorate General MBKM | Education and Culture Division",
+    company: "Students Council of Universitas Islam Nusantara",
+    date: "September 2023 – July 2024",
+    type: "Organization",
+    logo: "/experiences/dema.webp",
+    details: [
+      "Monitored 8 MBKM programs and researched 120 MBKM participants at Universitas Islam Nusantara.",
+      "Formulated campus MBKM program guidelines in collaboration with the student affairs department.",
+      "Organized and conducted MBKM webinars and debriefings.",
+    ],
+  },
+  {
+    side: "left",
+    title: "Vice President of Student Senate",
+    company: "Senate of FTEK Universitas Islam Nusantara",
+    date: "Januari 2023 – Agustus 2023",
+    type: "Organization",
+    logo: "/experiences/senat_ftek.webp",
+    details: [
+      "Assisted the chairman of the senate in managing and supervising the activities and programs of engineering student organizations.",
+      "Coordinated the implementation of 4 major events of the Faculty Senate and 10 events of the Student Association.",
+      "Oversaw coordination with 3 organizations under the Engineering Student Senate.",
+    ],
+  },
+  {
+    side: "right",
+    title: "Head of Research and Potential Development Department",
+    company: "HME Universitas Islam Nusantara",
+    date: "September 2021 - September 2022",
+    type: "Organization",
+    logo: "/experiences/hme.webp",
+    details: [
+      "Created and coordinated 5 works programs, 20+ Instagram posts, 4 student research surveys, and 2 events for potential Electrical Engineering students.",
+      "Authored 4 training modules and conducted 20+ trainings in robotics, IoT, algorithms, and basic electrical engineering.",
+    ],
+  },
 ];
 
+/* ====== HELPERS: parsing & sorting ====== */
+const MONTH_INDEX: Record<string, number> = {
+  // EN
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+  // ID
+  januari: 0,
+  februari: 1,
+  maret: 2,
+  mei: 4,
+  juni: 5,
+  juli: 6,
+  agustus: 7,
+  agu: 7,
+  agt: 7,
+  oktober: 9,
+  okt: 9,
+  desember: 11,
+  des: 11,
+};
+
+function parseMonYear(token: string): Date | null {
+  if (!token) return null;
+  const clean = token.trim().replace(/\./g, "").replace(/\s+/g, " ");
+  const parts = clean.split(" ");
+  if (parts.length < 2) return null;
+  const [monRaw, yearRaw] = [parts[0], parts[1]];
+  const m = MONTH_INDEX[monRaw.toLowerCase()];
+  const y = Number(yearRaw);
+  if (Number.isNaN(m) || Number.isNaN(y)) return null;
+  return new Date(y, m, 1);
+}
+
+function parseRange(range: string): {
+  start: Date;
+  end: Date;
+  ongoing: boolean;
+} {
+  const normalized = range.replace(/[–—]/g, "-");
+  const [startStr, endStrRaw] = normalized.split(" - ").map((s) => s.trim());
+  const start = parseMonYear(startStr)!;
+  const ongoing =
+    !endStrRaw || /^(now|current|sekarang|berjalan)$/i.test(endStrRaw);
+  const end = ongoing ? new Date() : parseMonYear(endStrRaw) ?? new Date();
+  return { start, end, ongoing };
+}
+
+function sortByRangeDesc(a: Experience, b: Experience) {
+  const A = parseRange(a.date);
+  const B = parseRange(b.date);
+  if (A.ongoing !== B.ongoing) return A.ongoing ? -1 : 1;
+  if (B.end.getTime() !== A.end.getTime())
+    return B.end.getTime() - A.end.getTime();
+  return B.start.getTime() - A.start.getTime();
+}
+
+/** Pisahkan Work vs Organization, lalu gabungkan: Work dulu, Organization di bawah */
+const workExperiences = experiences
+  .filter((e) => e.type !== "Organization")
+  .sort(sortByRangeDesc);
+const orgExperiences = experiences
+  .filter((e) => e.type === "Organization")
+  .sort(sortByRangeDesc);
+const displayExperiences = [...workExperiences, ...orgExperiences];
+
+/* ====== UTIL DURASI TOTAL (tetap) ====== */
+const iconStacks = [
+  "cpp",
+  "ros",
+  "python",
+  "git",
+  "ubuntu",
+  "bash",
+  "docker",
+  "gazebo",
+  "react",
+  "nodejs",
+  "matlab",
+  "golang",
+];
+
+function diffInMonths(a: Date, b: Date) {
+  return (
+    (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()) + 1
+  );
+}
+const getTotalMonths = (range: string): number => {
+  const { start, end } = parseRange(range);
+  return diffInMonths(start, end);
+};
+const totalExperienceMonths = displayExperiences.reduce(
+  (t, e) => t + getTotalMonths(e.date),
+  0
+);
+
+/* ====== TITLE GRADIENT (seragam per kategori) ====== */
+/** Sesuaikan tema: cyan–fuchsia untuk WORK, indigo–violet untuk ORG */
+const WORK_TITLE_GRADIENT = "from-cyan-400 to-fuchsia-400";
+const ORG_TITLE_GRADIENT = "from-indigo-300 to-violet-400";
+
+function titleGradient(type: EmploymentType) {
+  return type === "Organization" ? ORG_TITLE_GRADIENT : WORK_TITLE_GRADIENT;
+}
+
+function ribbonStyle(type: EmploymentType) {
+  switch (type) {
+    case "Full-time":
+      return "bg-emerald-500 text-emerald-950 border-emerald-400/60";
+    case "Internship":
+      return "bg-cyan-400 text-cyan-950 border-cyan-300/70";
+    case "Project":
+      return "bg-violet-400 text-violet-950 border-violet-300/70";
+    case "Contract":
+      return "bg-amber-400 text-amber-950 border-amber-300/70";
+    case "Part-time":
+      return "bg-blue-400 text-blue-950 border-blue-300/70";
+    case "Freelance":
+      return "bg-rose-400 text-rose-950 border-rose-300/70";
+    case "Organization":
+      return "bg-indigo-400 text-indigo-950 border-indigo-300/70";
+    default:
+      return "bg-slate-300 text-slate-900 border-white/40";
+  }
+}
 
 export default function ExperienceTimeline() {
-    const iconStacks = ["cpp", "ros", "python", "git", "ubuntu", "bash", "docker", "gazebo", "react", "nodejs", "matlab", "golang",];
+  const years = Math.floor(totalExperienceMonths / 12);
+  const months = totalExperienceMonths % 12;
 
-    const getTotalMonths = (startDate: string, endDate?: string): number => {
-        const [startMonth, startYear] = startDate.split(" ");
-        const start = new Date(`${startMonth} 1, ${startYear}`);
-        const end = endDate && !["Now", "Current"].includes(endDate)
-            ? new Date(endDate.split(" ").reverse().join(" "))
-            : new Date();
+  return (
+    <section
+      id='experiences'
+      className='relative min-h-screen bg-gradient-to-b from-[#34377C] to-black flex items-center py-16'
+    >
+      {/* dekorasi soft */}
+      <div className='pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl' />
+      <div className='pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl' />
 
-        const months =
-            (end.getFullYear() - start.getFullYear()) * 12 +
-            (end.getMonth() - start.getMonth());
+      <div className='mx-auto max-w-6xl px-4'>
+        <header className='mb-14 text-center'>
+          <h2 className='text-4xl md:text-5xl font-extrabold tracking-tight text-white'>
+            Experiences
+          </h2>
+          <p className='mt-3 text-cyan-200/85 text-base md:text-lg font-medium'>
+            Total Experience: {years} year{years !== 1 ? "s" : ""}{" "}
+            {months > 0 ? `${months} month${months !== 1 ? "s" : ""}` : ""}
+          </p>
+        </header>
 
-        return months + 1;
-    };
+        <div className='relative'>
+          <div className='hidden md:block pointer-events-none absolute top-0 bottom-0 left-[32%] -translate-x-1/2 w-[2px] bg-white/24' />
+          <div className='relative z-10 flex flex-col gap-12 md:gap-16'>
+            {displayExperiences.map((exp, index) => (
+              <motion.div
+                key={`${exp.title}-${exp.company}-${exp.date}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  ease: "easeOut",
+                  delay: index * 0.06,
+                }}
+                viewport={{ once: true, amount: 0.2 }}
+                className='grid md:grid-cols-[32%_2px_1fr] items-center'
+              >
+                {/* ICON AREA */}
+                <div className='relative hidden md:grid col-[1/2] grid-cols-[auto_1fr] items-center justify-end pr-6 gap-6'>
+                  {/* Icon with background glow behind */}
+                  <div className='relative isolate'>
+                    {/* GLOW di belakang */}
+                    <div className='pointer-events-none absolute inset-0 -z-10 flex items-center justify-center'>
+                      <div className='size-[130px] rounded-full blur-2xl bg-cyan-400/25 animate-pulse [animation-duration:3.2s] [animation-timing-function:ease-in-out]' />
+                    </div>
 
+                    {/* BULATAN ICON */}
+                    <div className='relative z-10 size-[88px] rounded-full bg-[#0b0d18] border-4 border-cyan-400 grid place-items-center shadow-[0_0_32px_rgba(34,211,238,0.3)]'>
+                      <Image
+                        src={exp.logo}
+                        alt=''
+                        width={72}
+                        height={72}
+                        className='object-contain w-11 h-11'
+                      />
+                    </div>
+                  </div>
 
-    const totalExperienceMonths = experiences.reduce((total, exp) => {
-        const [startStr, endStr] = exp.date.split(" - ");
-        return total + getTotalMonths(startStr, endStr);
-    }, 0);
-
-    const years = Math.floor(totalExperienceMonths / 12);
-    const months = totalExperienceMonths % 12;
-
-    return (
-        <section className="relative bg-gradient-to-b from-black to-[#1f012f] py-24 overflow-hidden" id="experiences">
-            <h2 className="text-center text-blue-400 text-4xl font-bold mb-4">Experiences</h2>
-            <h2 className="text-center text-blue-200 text-xl font-bold mb-16">
-                Total Experience: {years} year{years !== 1 ? "s" : ""} {months > 0 ? `${months} month${months !== 1 ? "s" : ""}` : ""}
-            </h2>
-
-            <div className="relative max-w-5xl mx-auto px-4">
-                {/* Vertical Line (hidden on small screens) */}
-                <div className="hidden md:block absolute top-0 bottom-0 left-1/2 transform -translate-x-1/2 w-1 bg-white/30 z-0" />
-
-                {/* Timeline Items */}
-                <div className="flex flex-col gap-20 relative z-10">
-                    {experiences.map((exp, index) => {
-                        const isRight = exp.side === "right";
-
-                        return (
-                            <motion.div
-                                key={index}
-                                className="flex flex-col md:flex-row items-center md:items-stretch"
-                                initial={{ opacity: 0, x: isRight ? 100 : -100 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.6, delay: index * 0.15 }}
-                                viewport={{ once: true }}
-                            >
-                                {/* Handle mobile: always full width, no left/right logic */}
-                                <div className={`w-full md:w-1/2 px-6 ${isRight ? "md:ml-auto" : "md:mr-auto"} relative`}>
-                                    {/* Bubble Point */}
-                                    <div className={`absolute hidden md:block ${isRight ? "-left-10" : "-right-10"} top-1/2 transform -translate-y-1/2 z-20`}>
-                                        <div className="w-20 h-20 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold animate-pulse">
-                                            <Image src={exp.logo} className="object-fit w-10" width={400} height={400} alt="" />
-                                        </div>
-                                    </div>
-
-                                    {/* Mobile Bubble on top */}
-                                    <div className="block md:hidden mb-4 w-full flex justify-center">
-                                        <div className="w-16 h-16 rounded-full bg-black border-4 border-cyan-400 flex items-center justify-center text-white text-sm font-bold animate-pulse">
-                                            <Image src={exp.logo} className="object-fit w-8" width={400} height={400} alt="" />
-                                        </div>
-                                    </div>
-
-                                    {/* Card */}
-                                    <div className={`
-                                bg-purple-900 text-white rounded-md shadow-lg p-6 relative
-                                hover:scale-[1.02] transition duration-300 ease-in-out
-                                before:absolute before:w-1 before:h-1/2 before:bg-cyan-400
-                                after:absolute after:w-1/2 after:h-1 after:bg-cyan-400
-                                ${isRight
-                                            ? "md:ml-10 before:right-0 before:top-1/2 after:right-0 after:bottom-0"
-                                            : "md:mr-10 before:left-0 before:top-1/2 after:left-0 after:bottom-0"}
-                            `}>
-                                        <h3 className="font-bold text-lg mb-1">{exp.title}</h3>
-                                        <p className="text-sm text-gray-300 mb-2">{exp.company}</p>
-                                        <p className="text-xs text-gray-400 mb-4">{exp.date}</p>
-                                        <ul className="list-disc list-inside text-sm space-y-1">
-                                            {exp.details.map((d, i) => (
-                                                <li key={i}>{d}</li>
-                                            ))}
-                                        </ul>
-                                        <div className="flex flex-wrap gap-2 mt-4">
-                                            {exp.stacks?.length !== 0 &&
-                                                exp.stacks?.map((stack, idx) =>
-                                                    iconStacks.includes(stack.toLowerCase()) ? (
-                                                        <Image
-                                                            key={idx}
-                                                            src={`/techstack/${stack.toLowerCase()}.webp`}
-                                                            alt={stack}
-                                                            width={400}
-                                                            height={400}
-                                                            className="w-8 h-8 object-contain"
-                                                            title={stack.toUpperCase()}
-                                                        />
-                                                    ) : (
-                                                        <span
-                                                            key={idx}
-                                                            className="px-2 py-2 bg-gray-400 text-black text-xs rounded-md font-semibold"
-                                                        >
-                                                            {stack}
-                                                        </span>
-                                                    )
-                                                )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        );
-                    })}
+                  {/* dashed dari icon → line */}
+                  <span className='h-px w-full border-t border-dashed border-cyan-300/70' />
                 </div>
-            </div>
-        </section>
 
-    );
+                {/* CENTER LINE spacer */}
+                <div className='hidden md:block col-[2/3] h-full' />
+
+                {/* ICON MOBILE */}
+                <div className='md:hidden mb-4 w-full flex justify-center col-span-3'>
+                  <div className='relative isolate'>
+                    {/* GLOW di belakang */}
+                    <div className='pointer-events-none absolute inset-0 -z-10 flex items-center justify-center'>
+                      <div className='size-[100px] rounded-full blur-2xl bg-cyan-400/25 animate-pulse [animation-duration:3.2s] [animation-timing-function:ease-in-out]' />
+                    </div>
+
+                    {/* BULATAN ICON */}
+                    <div className='relative z-10 size-[68px] rounded-full bg-[#0b0d18] border-4 border-cyan-400 grid place-items-center shadow-[0_0_24px_rgba(34,211,238,0.28)]'>
+                      <Image
+                        src={exp.logo}
+                        alt=''
+                        width={60}
+                        height={60}
+                        className='object-contain w-10 h-10'
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* CARD AREA */}
+                <div className='relative col-[3/4] w-full md:pl-6'>
+                  <div className='grid grid-cols-[28px_1fr] items-center'>
+                    <span className='h-px w-full border-t border-dashed border-cyan-300/70' />
+                    <div className='relative rounded-2xl p-[1px] bg-gradient-to-br from-cyan-400/55 via-fuchsia-500/35 to-transparent'>
+                      <div className='relative rounded-2xl bg-[#0f1226]/90 backdrop-blur-md border border-white/10 p-6 md:p-7 lg:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_58px_rgba(34,211,238,0.18)] hover:-translate-y-0.5 transition'>
+                        {/* RIBBON pojok kanan atas */}
+                        <div
+                          className={`absolute -top-2 -right-2 rotate-6 rounded-md border px-2 py-1 text-[11px] font-bold shadow-sm ${ribbonStyle(
+                            exp.type
+                          )}`}
+                          title={exp.type}
+                        >
+                          {exp.type}
+                        </div>
+
+                        {/* Header: TITLE (gradient seragam per kategori) + DATE di bawah judul */}
+                        <div className='flex flex-col gap-1'>
+                          <h3
+                            className={`text-xl md:text-2xl lg:text-[26px] font-extrabold leading-tight bg-clip-text text-transparent bg-gradient-to-r ${titleGradient(
+                              exp.type
+                            )}`}
+                          >
+                            {exp.title}
+                          </h3>
+                          <div className='flex items-center gap-2 text-[12.5px] md:text-[13.5px] text-cyan-200/85'>
+                            <span className='inline-block size-1.5 rounded-full bg-cyan-300/80' />
+                            <span className='font-semibold tracking-wide'>
+                              {exp.date}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Company / Org */}
+                        <p className='mt-1 text-sm md:text-base text-slate-300'>
+                          {exp.company}
+                        </p>
+
+                        {/* Details */}
+                        <ul className='mt-4 grid gap-2 text-[13.5px] md:text-[15px] leading-relaxed text-slate-200/90'>
+                          {exp.details.map((d, i) => (
+                            <li key={i} className='pl-4 relative'>
+                              <span className='absolute left-0 top-2 size-1.5 rounded-full bg-cyan-300/80' />
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Stacks */}
+                        {exp.stacks?.length ? (
+                          <div className='mt-5 flex flex-wrap gap-2'>
+                            {exp.stacks.map((stack, idx) =>
+                              iconStacks.includes(stack.toLowerCase()) ? (
+                                <Image
+                                  key={idx}
+                                  src={`/techstack/${stack.toLowerCase()}.webp`}
+                                  alt={stack}
+                                  width={32}
+                                  height={32}
+                                  className='w-8 h-8 object-contain'
+                                  title={stack.toUpperCase()}
+                                />
+                              ) : (
+                                <span
+                                  key={idx}
+                                  className='px-2.5 py-1 rounded-md text-[11.5px] font-semibold bg-slate-200 text-slate-900'
+                                >
+                                  {stack}
+                                </span>
+                              )
+                            )}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
