@@ -1,41 +1,46 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
-/.pnp
+# ── dependencies (do not commit)
+node_modules/
+.pnp/
 .pnp.*
+# You’re using PNPM; keeping Yarn entries is optional (okay to leave for future migration)
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ── build tools cache
+.turbo/
+.vercel/
 
-# next.js
-/.next/
-/out/
+# ── testing
+coverage/
 
-# production
-/build
+# ── next.js outputs
+.next/
+out/
 
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# ── production outputs (if any)
+build/
 
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
-.vercel
 
-# typescript
+# ── logs & misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.pem
+
+# ── TypeScript artifacts
+# Don’t commit TS build metadata
 *.tsbuildinfo
-next-env.d.ts
+# IMPORTANT: do NOT ignore next-env.d.ts (required by Next.js)
+# next-env.d.ts
