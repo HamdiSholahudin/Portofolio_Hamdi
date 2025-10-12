@@ -12,17 +12,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-/* ================== Rekomendasi aset publik ==================
-   letakkan di /public:
-   - /og-cover.jpg   -> 1200x630 (1.91:1) untuk social preview
-   - /favicon.ico
-   - /apple-touch-icon.png (512x512 atau 180x180 square)
-   - /hamdi.jpg      -> foto profil (rasio 1:1) untuk JSON-LD
-============================================================== */
-
 const site = "https://hamdisholahudin.my.id";
 const name = "Hamdi Sholahudin";
-const ogImage = "/Person.png"; // saran ganti dari /Person.png ke rasio 1200x630
+const ogImage = "/Person.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
@@ -112,17 +104,17 @@ export default function RootLayout({
     ],
   };
 
-  // JSON-LD: WebSite (brand signal + optional sitelinks searchbox)
+  // JSON-LD: WebSite
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Hamdi Sholahudin Portfolio",
     url: site,
-    // potentialAction: {
-    //   "@type": "SearchAction",
-    //   target: `${site}/search?q={search_term_string}`,
-    //   "query-input": "required name=search_term_string"
-    // }
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${site}/search?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return (
