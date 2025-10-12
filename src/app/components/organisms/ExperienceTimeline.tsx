@@ -43,7 +43,15 @@ const experiences: Experience[] = [
       "Validated Battery Management System (BMS) reliability, identifying and resolving 4 critical vulnerabilities.",
       "Authored 5+ key technical documents, including troubleshooting guides and hardware analysis reports.",
     ],
-    stacks: ["KiCad", "Embedded Systems", "GUI", "QC", "BMS", "Hardware"],
+    stacks: [
+      "KiCad",
+      "EasyEDA",
+      "Embedded Systems",
+      "GUI",
+      "QC",
+      "BMS",
+      "Documentation",
+    ],
   },
   {
     side: "left",
@@ -61,7 +69,8 @@ const experiences: Experience[] = [
     stacks: [
       "IoT",
       "Embedded Systems",
-      "Sensors",
+      "PCB Design",
+      "Hardware Integration",
       "Management",
       "Team Leadership",
     ],
@@ -80,7 +89,7 @@ const experiences: Experience[] = [
       "Installed 12 new IoT GPS devices and maintained 15 units for logistics car fleets.",
       "Contributed to the installation and wiring of 2 car fast charging panels and 1 motorbike fast charging panel prototype.",
     ],
-    stacks: ["LoRaWAN", "Bluetooth", "IoT", "Hardware Assembly", "Wiring"],
+    stacks: ["LoRaWAN", "Bluetooth", "STM32", "Hardware Assembly", "Wiring"],
   },
   {
     side: "left",
@@ -110,6 +119,12 @@ const experiences: Experience[] = [
       "Formulated campus MBKM program guidelines in collaboration with the student affairs department.",
       "Organized and conducted MBKM webinars and debriefings.",
     ],
+    stacks: [
+      "Leadership",
+      "Time Management",
+      "Public Speaking",
+      "Collaboration",
+    ],
   },
   {
     side: "left",
@@ -123,6 +138,7 @@ const experiences: Experience[] = [
       "Coordinated the implementation of 4 major events of the Faculty Senate and 10 events of the Student Association.",
       "Oversaw coordination with 3 organizations under the Engineering Student Senate.",
     ],
+    stacks: ["Leadership", "Problem Solving", "Public Speaking", "Teamwork"],
   },
   {
     side: "right",
@@ -134,6 +150,13 @@ const experiences: Experience[] = [
     details: [
       "Created and coordinated 5 works programs, 20+ Instagram posts, 4 student research surveys, and 2 events for potential Electrical Engineering students.",
       "Authored 4 training modules and conducted 20+ trainings in robotics, IoT, algorithms, and basic electrical engineering.",
+    ],
+    stacks: [
+      "Teamwork",
+      "Time Management",
+      "Documentation",
+      "Collaboration",
+      "Training Creation",
     ],
   },
 ];
@@ -216,7 +239,6 @@ function sortByRangeDesc(a: Experience, b: Experience) {
   return B.start.getTime() - A.start.getTime();
 }
 
-/** Pisahkan Work vs Organization, lalu gabungkan: Work dulu, Organization di bawah */
 const workExperiences = experiences
   .filter((e) => e.type !== "Organization")
   .sort(sortByRangeDesc);
@@ -255,8 +277,7 @@ const totalExperienceMonths = displayExperiences.reduce(
   0
 );
 
-/* ====== TITLE GRADIENT (seragam per kategori) ====== */
-/** Sesuaikan tema: cyan–fuchsia untuk WORK, indigo–violet untuk ORG */
+/* ====== TITLE GRADIENT  ====== */
 const WORK_TITLE_GRADIENT = "from-cyan-400 to-fuchsia-400";
 const ORG_TITLE_GRADIENT = "from-indigo-300 to-violet-400";
 

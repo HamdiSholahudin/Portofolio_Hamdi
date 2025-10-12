@@ -1,3 +1,5 @@
+/** @format */
+
 @import "tailwindcss";
 
 :root {
@@ -23,38 +25,106 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
 }
 
-
-.typewriter {
-  text-transform: none!important;
-  overflow: hidden;
-  border-right: .15em solid orange;
-  white-space: nowrap;
-  margin: 0; /* Remove auto margin to align left */
-  letter-spacing: .15em;
-  animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
-}
-@keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
-}
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: orange; }
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
 }
 
 html {
-  scroll-behavior: smooth; /* Smooth scroll */
-  overflow-y: scroll; /* Ensures scroll works properly */
+  scroll-behavior: smooth;
+  overflow-y: scroll;
 }
 
-body {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* IE/Edge */
+.typewriter {
+  text-transform: none !important;
+  overflow: hidden;
+  border-right: 0.15em solid orange;
+  white-space: nowrap;
+  margin: 0;
+  letter-spacing: 0.15em;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: orange;
+  }
 }
 
-/* Chrome, Safari */
-body::-webkit-scrollbar {
-  display: none;
+/* === BAGIAN KODE UNTUK HERO SECTION === */
+
+/* Animasi untuk pola sirkuit */
+@keyframes moveCircuit {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
+
+/* Kelas utama untuk latar belakang gambar (cahaya, pola, animasi, tepi pudar) */
+.circuit-glow-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  /* 1. Warna & Pola */
+  --circuit-color: rgba(59, 130, 246, 0.15); /* Warna biru untuk sirkuit */
+
+  /* Gabungkan cahaya gradasi dan pola sirkuit dalam satu background-image */
+  background-image: radial-gradient(
+      ellipse at center,
+      rgba(59, 130, 246, 0.25) 0%,
+      transparent 60%
+    ),
+    radial-gradient(var(--circuit-color) 1px, transparent 1px),
+    repeating-linear-gradient(
+      to right,
+      var(--circuit-color) 0px,
+      var(--circuit-color) 1px,
+      transparent 1px,
+      transparent 50px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--circuit-color) 0px,
+      var(--circuit-color) 1px,
+      transparent 1px,
+      transparent 50px
+    );
+
+  background-size: 100% 100%, 50px 50px, 50px 50px, 50px 50px;
+
+  /* 2. Efek Tepi yang Memudar */
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 40%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+
+  /* 3. Animasi */
+  animation: moveCircuit 20s linear infinite;
+}
+
+/* Kelas untuk efek gradasi hilang pada gambar */
+.image-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
 }

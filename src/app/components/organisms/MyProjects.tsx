@@ -223,7 +223,6 @@ const PROJECTS: Project[] = [
     subtitle:
       "A UNINUS Faculty of Engineering & Agriculture Collaboration • 2024",
     summary:
-      // URL disisipkan langsung di dalam teks → akan otomatis jadi link oleh AutoLinkText
       "A collaborative smart greenhouse for modernizing on-campus agriculture at UNINUS. IoT-based micro-climate monitoring with automated control across Smart Room, Aeroponic, and Hydroponic—also serving as a data-driven research platform. View Live Demo WEB: https://www.smartgreenhouseuninus.com/",
     cover: "/project/sgh.webp", // hero visual di UI
     website: "https://www.smartgreenhouseuninus.com/",
@@ -549,7 +548,6 @@ const PROJECTS: Project[] = [
     subtitle: "IoT • LoRaWAN • Environmental Safety",
     summary:
       "This project prototypes an IoT-based early warning system for forest fire detection. The system integrates a BME688 sensor for real-time acquisition of critical environmental parameters: temperature, humidity, pressure, and gas (VOCs). As an initial prototype powered by a 18650 battery, the device was tested by transmitting data via LoRa long-range communication to the Antares platform within an urban environment, successfully validating the architecture for remote monitoring.",
-    // Main visual from your PDF (finished prototype). Others (block diagram, 3D, Antares) can go into sections.
     cover: "/project/forest_fire.webp",
     images: [
       // "/projects/wildfire/prototype-hero.webp",
@@ -645,7 +643,6 @@ const PROJECTS: Project[] = [
     subtitle: "IoT • Smart City • Environmental Tech",
     summary:
       "Final project for MSIB 'IoT Development for Smart Industry'. ESP32-based multi-parameter air monitoring (MQ-135, MQ-2, DHT22) with GPS NEO6 for location, streaming to Blynk Cloud for live mobile/web dashboards.",
-    // Hero visual (Blynk dashboard / hardware photo)
     cover: "/project/AQI_MQ135.webp",
     // GitHub & Video
     repository:
@@ -883,7 +880,7 @@ const PROJECTS: Project[] = [
     subtitle: "Web App • Automation • Health Tech",
     summary:
       "Built during the peak of COVID-19 to replace high-risk manual attendance at the UNINUS campus library. The system integrates a non-contact temperature sensor and E-KTM (RFID/NFC) attendance, sending data wirelessly to a local web server with auto Excel export.",
-    cover: "/project/nonc_cover.webp", // taruh foto prototipe / dashboard sebagai hero
+    cover: "/project/nonc_cover.webp", 
     images: [
       "/project/Non-Contac temperature.webp",
       // "/projects/attendance-temp/hardware-internal.webp",
@@ -987,7 +984,6 @@ const PROJECTS: Project[] = [
 
 /* =================== Helpers =================== */
 
-/** map kategori -> style (sesuai sketsa: rounded pill + outline) */
 const CATEGORY_STYLES: Record<StackCategory, string> = {
   microcontroller: "bg-emerald-500 text-black/85 outline-1 outline-black/20",
   sensor: "bg-lime-400 text-black/85 outline-1 outline-black/20",
@@ -1022,7 +1018,6 @@ function guessCategory(label: string): StackCategory {
   return "other";
 }
 
-/** normalisasi stack -> array objek dengan kategori & style final */
 function normalizeStack(stack?: StackToken[]) {
   if (!stack?.length) return [];
   return stack.map((t) => {
@@ -1071,7 +1066,6 @@ function StackBadge({
   colorClass?: string;
 }>) {
   const base =
-    // lebih “kotak”, pad ketat, font kecil
     "inline-flex items-center rounded-md px-2.5 py-[5px] text-[11.5px] font-semibold " +
     "shadow-sm outline outline-1 transition active:translate-y-[0.5px]";
   const palette =
