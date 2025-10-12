@@ -9,7 +9,7 @@ import AnimatedSignalWave from "@/app/components/atoms/AnimatedSignalWave";
 
 export default function HeroSection() {
   const CV_URL =
-    "https://drive.google.com/file/d/1PgwEGmoL6G1lom6G1nkXrTYp112q6Jcn/view?usp=sharing";
+    "https://drive.google.com/file/d/1jbFSFZU_GUXMuTMG1SsicVbpn2EDMrcc/view?usp=sharing";
 
   return (
     <section className='relative bg-gradient-to-b from-black to-[#34377C] min-h-screen flex items-center py-20 lg:py-12 overflow-hidden'>
