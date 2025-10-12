@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 const site = "https://hamdisholahudin.my.id";
 const name = "Hamdi Sholahudin";
-const ogImage = "/Person.png";
+const ogImage = "/Person1.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImage,
-        width: 1536,
-        height: 1024,
+        width: 1200,
+        height: 630,
         alt: "Hamdi Sholahudin Portfolio Preview",
       },
     ],
