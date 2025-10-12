@@ -2,7 +2,6 @@
 
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import AchievementCard from "../molecules/AchivementCard";
 
@@ -193,18 +192,6 @@ export default function AchievementsSection() {
             </motion.div>
           ))}
         </motion.div>
-      </div>
-
-      {/* Maskot kanan bawah */}
-      <div className='absolute bottom-4 right-4 hidden md:block'>
-        <Image
-          src='/bot_happy1.webp'
-          alt='Cute bot'
-          width={520}
-          height={520}
-          className='w-[320px] h-[320px] object-contain opacity-90'
-          priority={false}
-        />
       </div>
     </section>
   );
